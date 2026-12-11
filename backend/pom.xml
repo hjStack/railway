@@ -77,6 +77,11 @@
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<dependency>
+			<groupId>cn.6tail</groupId>
+			<artifactId>lunar</artifactId>
+			<version>1.7.9</version>
+		</dependency>
 	</dependencies>
 
 	<build>
