@@ -18,14 +18,14 @@ import java.time.ZoneOffset;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** 2026-12-25 00:00 KST 가 되면 새로 보기를 막는다 */
+/** 2026-12-26 00:00 KST 가 되면 새로 보기를 막는다 */
 @WebMvcTest(XmasController.class)
 @Import({SajuConfig.class, ChartCalculator.class, XmasCalculator.class, XmasClosedTest.FixedClock.class})
 class XmasClosedTest {
 
     @TestConfiguration
     static class FixedClock {
-        @Bean Clock clock() { return Clock.fixed(Instant.parse("2026-12-24T15:00:00Z"), ZoneOffset.UTC); }
+        @Bean Clock clock() { return Clock.fixed(Instant.parse("2026-12-25T15:00:00Z"), ZoneOffset.UTC); }
     }
 
     @Autowired MockMvcTester mvc;

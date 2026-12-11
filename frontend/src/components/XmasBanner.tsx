@@ -20,7 +20,7 @@ export function XmasBanner() {
       <TreeIcon size={26} />
       <span className="flex flex-1 flex-col gap-px">
         <span className="text-sm font-bold">크리스마스 연애운 열렸어!</span>
-        <span className="text-xs text-[#CFE3D6]">12.24까지 · 올해는 전부 무료</span>
+        <span className="text-xs text-[#CFE3D6]">12.25까지 · 올해는 전부 무료</span>
       </span>
       <Chevron className="text-gold-soft" />
     </Link>

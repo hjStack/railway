@@ -60,7 +60,7 @@ export function XmasReport({ profile, result }: { profile: Profile; result: Xmas
         </svg>
         <div className="relative flex flex-col gap-2">
           <div className="flex gap-1.5 self-start">
-            <span className="rounded-full px-2.5 py-1 text-xs font-bold text-white" style={{ background: RED }}>12.24 이브까지</span>
+            <span className="rounded-full px-2.5 py-1 text-xs font-bold text-white" style={{ background: RED }}>12.25 크리스마스까지</span>
             <span className="rounded-full bg-[#E3F0E8] px-2.5 py-1 text-xs font-bold" style={{ color: GREEN }}>올해는 전부 무료</span>
           </div>
           <h1 className="font-serif text-[26px] font-bold leading-[1.35]">{profile.nickname}의<br />크리스마스 연애운</h1>

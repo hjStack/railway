@@ -18,14 +18,14 @@ import java.time.ZoneOffset;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** 시계를 2026-12-24 23:59:59 KST 로 고정. 마감 직전이라 열려 있어야 한다 */
+/** 시계를 2026-12-25 23:59:59 KST 로 고정. 마감 직전이라 열려 있어야 한다 */
 @WebMvcTest(XmasController.class)
 @Import({SajuConfig.class, ChartCalculator.class, XmasCalculator.class, XmasControllerTest.FixedClock.class})
 class XmasControllerTest {
 
     @TestConfiguration
     static class FixedClock {
-        @Bean Clock clock() { return Clock.fixed(Instant.parse("2026-12-24T14:59:59Z"), ZoneOffset.UTC); }
+        @Bean Clock clock() { return Clock.fixed(Instant.parse("2026-12-25T14:59:59Z"), ZoneOffset.UTC); }
     }
 
     @Autowired MockMvcTester mvc;
