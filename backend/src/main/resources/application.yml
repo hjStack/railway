@@ -1,6 +1,8 @@
 server:
   port: ${PORT:8080}
 spring:
+  config:
+    import: optional:file:.env[.properties]
   application:
     name: backend
   datasource:
@@ -8,7 +10,7 @@ spring:
     username: ${DB_USERNAME:sandbar}
     password: ${DB_PASSWORD:sandbar}
     hikari:
-      maximum-pool-size: 5
+      maximum-pool-size: ${DB_POOL_SIZE:10}
   jpa:
     hibernate:
       ddl-auto: ${DDL_AUTO:update}
