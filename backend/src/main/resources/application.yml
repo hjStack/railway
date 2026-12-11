@@ -4,13 +4,19 @@ spring:
   application:
     name: backend
   datasource:
-    url: jdbc:mysql://${MYSQLHOST:localhost}:${MYSQLPORT:3308}/${MYSQLDATABASE:sandbar}?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
-    username: ${MYSQLUSER:sandbar}
-    password: ${MYSQLPASSWORD:sandbar}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/sandbar}
+    username: ${DB_USERNAME:sandbar}
+    password: ${DB_PASSWORD:sandbar}
+    hikari:
+      maximum-pool-size: 5
   jpa:
     hibernate:
       ddl-auto: ${DDL_AUTO:update}
     open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Seoul
 management:
   endpoints:
     web:
