@@ -1,69 +1,50 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Brand, Character, Heart, Screen, Sparkle, btn } from "@/components/ui";
+import { XmasBanner } from "@/components/XmasBanner";
 
-export default function Home() {
+// 01 랜딩
+export default function Landing() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <Screen className="px-6">
+      <svg aria-hidden="true" width="390" height="460" viewBox="0 0 390 460"
+        className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2">
+        <circle cx="195" cy="262" r="150" fill="#FFFFFF" opacity="0.7" />
+        <path d="M300 64 A42 42 0 1 0 300 148 A33 33 0 1 1 300 64 Z" fill="#E8CF8A" />
+        <circle cx="195" cy="262" r="172" fill="none" stroke="#D9B45E" strokeWidth="1" opacity="0.5" strokeDasharray="2 7" />
+        <Sparkle x={48} y={120} />
+        <Sparkle x={338} y={168} s={0.75} />
+        <Sparkle x={318} y={96} s={0.6} />
+        <g fill="#E79AA6"><circle cx="74" cy="330" r="3" /><circle cx="330" cy="360" r="2.5" /><circle cx="96" cy="190" r="2" /></g>
+      </svg>
+
+      <header className="relative flex h-[60px] items-center justify-between">
+        <Brand className="text-lg" />
+        <span className="rounded-full bg-pink-bg px-3 py-1.5 text-xs font-bold text-pink-text">무료로 시작</span>
+      </header>
+
+      <div className="relative h-[360px]">
+        <p className="absolute left-1/2 top-[92px] -translate-x-1/2 whitespace-nowrap rounded-[18px] border border-line bg-white px-3.5 py-2.5 text-sm font-medium">
+          어흥~ 오늘은 뭐가 궁금해?
+        </p>
+        <Character who="dal" size={215} priority className="absolute -left-2.5 bottom-0" />
+        <Character who="byeol" size={215} priority className="absolute -right-2.5 bottom-0" />
+      </div>
+
+      <div className="relative mt-2 flex flex-col items-center gap-3 text-center">
+        <h1 className="font-serif text-[28px] font-bold leading-[1.4]">달빛 아래서<br />네 사주 읽어줄게!</h1>
+        <p className="text-[15px] leading-relaxed text-sub">
+          일이랑 돈 고민은 별범이가, 연애랑 사람 고민은 달범이가 콕콕 짚어줄게
+        </p>
+      </div>
+
+      <div className="flex-1" />
+
+      <div className="mt-8" />
+      <XmasBanner />
+      <nav className="relative flex flex-col gap-2.5">
+        <Link href="/input" className={btn.primary}>사주 보러 가기</Link>
+        <Link href="/compat" className={btn.secondary}><Heart />그 사람이랑 궁합도 볼래!</Link>
+      </nav>
+    </Screen>
   );
 }
